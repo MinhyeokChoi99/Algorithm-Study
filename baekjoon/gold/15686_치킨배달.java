@@ -2,8 +2,7 @@ import java.util.*;
 
 class Main{
     public static void main(String[] args) {
-        // 입력값 받기 -> 집, 치킨가게 입력값 받기 -> 치킨가게 M개 고르기 -> 최소값 구하기
-        // 시간복잡도 N * M 예상
+        // 입력값 받기 -> 집, 치킨가게 입력값 받기 -> 치킨가게 최대 M개 고르기 -> 최소값 구하기
        Scanner sc = new Scanner(System.in);
         int N = sc.nextInt();
         int M = sc.nextInt();
@@ -30,7 +29,7 @@ class Main{
                 if((i & (1 << j)) != 0) {
                     list.add(chickens.get(j));
                 }
-            } // 가게 M개 고르기
+            } // 가게 고르기
                 
             if(list.size() == M) {
                 int totalDis = 0;
