@@ -35,34 +35,35 @@ class Main{
             d = cur[2];
             int count = cur[3];
             
-            if(board[r][c] == 0) {
+            if(board[r][c] == 0) { // 청소가 안됐으면 청소하고 count++
                 board[r][c] = -1;
                 count++;
             }
             
-            if(check(r,c)) {
-                if(board[r + directionR[(d + 2) % 4]][c + directionC[(d + 2) % 4]] != 1) {
+            if(check(r,c)) { // 주변에 청소안된 칸이 없는 경우
+                if(board[r + directionR[(d + 2) % 4]][c + directionC[(d + 2) % 4]] != 1) { 
+                    // 뒤로 후진가능할경우 후진
                     r = r + directionR[(d + 2) % 4];
                     c = c + directionC[(d + 2) % 4];
                     q.add(new int[] {r,c,d,count});
-                } else {
+                } else { // 후진이 안되면 종료
                     System.out.println(count);
                     break;
                 }                
-            } else {
+            } else { // 청소가 안된 칸이 있는 경우
                 //반시계 회전
                 d = (d + 3) % 4;
                 if(board[r + directionR[d]][c + directionC[d]] == 0) {
+                    // 회전에서 앞으로 갈 수 있으면 전진
                     r = r + directionR[d];
                     c = c + directionC[d];
                 }
                 q.add(new int[] {r,c,d,count});
-                //앞쪽칸이 청소되지않은 경우 한칸전진
             }
         }        
     }
     
-    public static boolean check(int r, int c) {
+    public static boolean check(int r, int c) { //주변 네 방향을 탐색
         
         boolean check = true;
         
