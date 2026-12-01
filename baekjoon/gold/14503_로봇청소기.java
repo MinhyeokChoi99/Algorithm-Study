@@ -41,10 +41,9 @@ class Main{
             }
             
             if(check(r,c)) {
-                d = (d + 2) % 4;
-                if(board[r + directionR[d]][c + directionC[d]] != 1) {
-                    r = r + directionR[d];
-                    c = c + directionC[c];
+                if(board[r + directionR[(d + 2) % 4]][c + directionC[(d + 2) % 4]] != 1) {
+                    r = r + directionR[(d + 2) % 4];
+                    c = c + directionC[(d + 2) % 4];
                     q.add(new int[] {r,c,d,count});
                 } else {
                     System.out.println(count);
