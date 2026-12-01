@@ -4,6 +4,7 @@ class Main{
     
     static int[] dr = new int[] {-1,1,0,0};
     static int[] dc = new int[] {0,0,-1,1}; //사방탐색용 배열
+    static int[][] board;
     
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -13,7 +14,7 @@ class Main{
         int r = sc.nextInt();
         int c = sc.nextInt();
         int d = sc.nextInt();
-        int[][] board = new int[N][M];
+        board = new int[N][M];
         for(int i = 0; i < N; i ++) {
             for(int j = 0; j < M; j++) {
                 board[i][j] = sc.nextInt();
@@ -22,10 +23,9 @@ class Main{
         // 입력값 받기 0은 청소안된 칸 1은 벽 -1은 청소한 칸이라 하자 
         
         Deque<int[]> q = new ArrayDeque<>();
-        int directionR = new int[] {1,0,-1,0}; // 남서북동
-        int directionC = new int[] {0,-1,0,1}; // 남서북동        
+        int[] directionR = new int[] {-1,0,1,0}; // 북동남서
+        int[] directionC = new int[] {0,1,0,-1}; // 북동남서        
         
-        board[r][j] = -1;
         q.add(new int[] {r,c,d,0});
         
         while(!q.isEmpty()) {
@@ -55,8 +55,8 @@ class Main{
                 if(board[r + directionR[d]][c + directionC[d]] == 0) {
                     r = r + directionR[d];
                     c = c + directionC[d];
-                    q.add(new int[] {r,c,d,count})
                 }
+                q.add(new int[] {r,c,d,count});
                 //앞쪽칸이 청소되지않은 경우 한칸전진
             }
         }        
@@ -67,7 +67,7 @@ class Main{
         boolean check = true;
         
         for(int i = 0; i < 4; i++) {
-            if(board[r + dr[i]][c + dc[i]] == 1) {
+            if(board[r + dr[i]][c + dc[i]] == 0) {
                 check = false;
             }
         }
