@@ -24,6 +24,8 @@ class main{
         }
         // 입력값 받기
         
+        int answer = 0;
+        
         for(int i = 0; i < W; i ++) { // 열로 돈다
 
             while(true) {
@@ -34,29 +36,32 @@ class main{
                 }
                 
                 // 물이 아래로 흐르나?
+                int r;
                 while(true) {
-                    int cnt = 1;
-                    if(board[cnt][i] == 0) {
-                        cnt++; // 아래로 한칸씩 흘리기
+                    r = 1;
+                    if(board[r][i] == 0) {
+                        r++; // 아래로 한칸씩 흘리기
                     } else {
-                        board[cnt][i] = 2;
+                        board[r][i] = 2;
+                        answer++;
+                        break;
                     }
-                    // 물이 왼쪽으로 흐를 수 있나? (왼쪽이든 오른쪽이든 하나만 선택 상관없음)
-                    int count = i;
-                    while(count - 1 >= 0 && board[count][i - 1] == 0) {
-                        count++;
-                    }
-                    
                 }//while
                 
-                
-                
-                
-                
-                
-                
+                // 물이 왼쪽으로 흐를 수 있나?
+                int c = i;
+                while(true) {
+                    if(c - 1 >= 0 || board[r][c - 1] == 0) {
+                        c--;
+                    } else { // 더 이상 왼쪽으로 흐를 수 없으면 물을 내려놓고 종료
+                        board[c][i] = 2;
+                        answer++;
+                        break;
+                    }
+                } 
             } //while
         }//for
         
+        system.out.println(answer);
     }
 }
