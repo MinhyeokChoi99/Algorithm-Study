@@ -42,6 +42,7 @@ class Main {
                 curC = curC + dc[i];
                 if(curR >= 0 || curR < N || curC >= 0 || curC < M || !visited[curR][curC]) {
                     if(board[curR][curC] == 1) {
+                        board[curR][curC] = 0; // 안필요하긴함 어차피 방문처리해서 갈 일이 없기 때문에
                         q.offer(new int[] {curR, curC, dis+1, crash+1});
                     } else {
                         q.offer(new int[] {curR, curC, dis+1, crash});
